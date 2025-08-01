@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Review Generator - AES HOME APPLIANCES</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; padding: 20px; }
+    .container { background: white; padding: 30px; max-width: 700px; margin: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    h1 { color: #005baa; text-align: center; }
+    select, textarea, button { width: 100%; margin-top: 10px; padding: 10px; font-size: 14px; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #005baa; color: white; border: none; cursor: pointer; }
+    button:hover { background: #003f7d; }
+    .review-link { margin-top: 20px; text-align: center; }
+    .review-link a { color: #005baa; font-weight: bold; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Generate Your Review</h1>
+    <p>Select the appliance you got serviced and generate a unique review:</p>
+    <select id="applianceSelect">
+      <option value="AC">AC</option>
+      <option value="FRIDGE">FRIDGE</option>
+      <option value="WASHING MACHINE">WASHING MACHINE</option>
+      <option value="RO">RO</option>
+      <option value="ELECTRIC GEYSER">ELECTRIC GEYSER</option>
+      <option value="GAS GEYSER">GAS GEYSER</option>
+      <option value="MICROWAVE OVEN">MICROWAVE OVEN</option>
+      <option value="INDUCTION STOVE">INDUCTION STOVE</option>
+      <option value="MOTOR REPAIR">MOTOR REPAIR</option>
+      <option value="MIXER GRINDER">MIXER GRINDER</option>
+      <option value="CEILING FAN">CEILING FAN</option>
+      <option value="IRON PRESS">IRON PRESS</option>
+      <option value="KITCHEN CHIMNEY">KITCHEN CHIMNEY</option>
+      <option value="OTHER">OTHER</option>
+    </select>
+    <button onclick="generateReview()">Generate Review</button>
+    <textarea id="reviewBox" readonly placeholder="Your review will appear here..."></textarea>
+    <button onclick="copyReview()">Copy Review</button>
+    <div class="review-link">
+      <p>Click below to post your review on Google:</p>
+      <a href="https://g.page/r/CftxxWmTeF7gEBE/review" target="_blank">Leave a Google Review</a>
+    </div>
+  </div>
+
+  <script>
+    const reviews = {"AC": ["AES provided excellent AC repair service. Cooling is back to normal!", "Technician came on time and fixed the AC quickly. Very professional.", "Highly recommend AES for AC maintenance. Clean and efficient work."], "FRIDGE": ["Fridge was not cooling, but AES solved the issue promptly.", "Great experience with fridge repair. The team was responsive.", "Fridge is working like new. Very happy with the service!"], "WASHING MACHINE": ["The washing machine repair was smooth and hassle-free.", "Great work by AES! Washing machine drum issue resolved in minutes.", "Prompt response and neat work. Fully satisfied with washing machine repair."], "RO": ["Water taste improved after RO servicing. Thanks AES!", "Timely and clean RO filter change. Great service.", "AES team is excellent in RO maintenance. Will book again."], "ELECTRIC GEYSER": ["Electric geyser heating problem solved in one visit.", "Excellent knowledge and quick fix for my geyser.", "Totally satisfied with the electric geyser repair service."], "GAS GEYSER": ["Gas geyser was not igniting, now works great. Thank you AES!", "Super fast service and safety check included. Recommended.", "Gas geyser now works like new. Very impressed with the technician."], "MICROWAVE OVEN": ["Microwave stopped heating, AES fixed it in no time.", "Thanks for quick microwave repair. Very polite technician.", "Microwave panel was dead, now it\u2019s perfectly working. Happy!"], "INDUCTION STOVE": ["Induction was not turning on. Fixed instantly. Thanks AES!", "Very reasonable and fast repair of my induction stove.", "Induction stove working fine again. Great job!"], "MOTOR REPAIR": ["My pump motor got repaired professionally.", "They repaired my old motor very well. Highly skilled!", "Happy with motor rewinding and service quality."], "MIXER GRINDER": ["Mixer grinder was jammed, AES repaired it efficiently.", "Noise and speed issue gone. Great service for mixer.", "Quick and neat job on my mixer grinder."], "CEILING FAN": ["Ceiling fan speed problem solved instantly.", "Fan is now running silently and smoothly. Thanks!", "Affordable and fast fan repair service."], "IRON PRESS": ["Iron was not heating. Now it's fixed like new.", "Appreciate the quick response for my iron repair.", "Great service! My iron press is now perfect."], "KITCHEN CHIMNEY": ["Chimney cleaning done thoroughly. Looks brand new.", "Smoke issue solved. Very clean and hygienic work.", "Chimney repair and filter change done perfectly."], "OTHER": ["Fixed my appliance quickly. Very good experience.", "Polite staff and quality service for my device.", "Excellent multi-appliance support. Highly recommended!"]};
+
+    function generateReview() {
+      const selected = document.getElementById("applianceSelect").value;
+      const selectedReviews = reviews[selected];
+      const randomIndex = Math.floor(Math.random() * selectedReviews.length);
+      document.getElementById("reviewBox").value = selectedReviews[randomIndex];
+    }
+
+    function copyReview() {
+      const text = document.getElementById("reviewBox");
+      text.select();
+      document.execCommand("copy");
+      alert("Review copied! Now paste it on the Google review page.");
+    }
+  </script>
+</body>
+</html>
